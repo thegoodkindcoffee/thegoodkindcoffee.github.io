@@ -12,7 +12,6 @@
   --f-serif:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
   --f-body:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#0F2418;--card:#15301F;--ink:#EFE4CC;--ink-2:#B9C3B0;--line:#2E4A38;--gilt:#CDB283;--tint:#2A4433;--tint-g:#3C5E45;--tint-d:#6E5236;color-scheme:dark}}
 :root[data-theme="dark"]{--paper:#0F2418;--card:#15301F;--ink:#EFE4CC;--ink-2:#B9C3B0;--line:#2E4A38;--gilt:#CDB283;--tint:#2A4433;--tint-g:#3C5E45;--tint-d:#6E5236;color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -68,7 +67,7 @@ ul.items li:last-child{border-bottom:0}
 .foot{margin-top:10px;color:var(--ink-2);font-style:italic;font-family:var(--f-serif);font-size:15px}
 
 /* The Gems certificate */
-.cert{position:relative;background:var(--card);border:1px solid var(--gilt);padding:6px}
+.cert{--paper:#0F2418;--card:#15301F;--ink:#EFE4CC;--ink-2:#B9C3B0;--line:#2E4A38;--gilt:#CDB283;--tint:#2A4433;--tint-g:#3C5E45;--tint-d:#6E5236;color:var(--ink);position:relative;background:var(--card);border:1px solid var(--gilt);padding:6px}
 .cert-in{border:1px solid var(--gilt);padding:26px 20px 20px;position:relative;overflow:hidden}
 .cert .sec-head{align-items:flex-start;margin-bottom:0}
 .cert-eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gilt);font-weight:600}
@@ -269,13 +268,13 @@ footer a{color:var(--ink);text-decoration:none;font-weight:600}
       <li><span class="name">Flat White</span><span class="price">160</span></li>
       <li><span class="name">Freddo Cappuccino</span><span class="price">185</span><span class="tags"><span>Iced</span></span></li>
       <li><span class="name">V60</span><span class="price">300</span><span class="tags"><span>Hot</span><span>Iced</span></span></li>
+      <li><span class="name">Mocha</span><span class="price">230</span><span class="tags"><span>Hot</span><span>Iced</span></span></li>
     </ul>
   </section>
 
   <section id="elevated" aria-labelledby="elevated-h">
-    <div class="sec-head"><div><h2 id="elevated-h">Elevated Classics</h2><span class="sec-note">Can be blended on request, except the Mocha</span></div><svg class="ill" aria-hidden="true"><use href="#i-elevated"/></svg></div>
+    <div class="sec-head"><div><h2 id="elevated-h">Elevated Classics</h2><span class="sec-note">Can be blended on request</span></div><svg class="ill" aria-hidden="true"><use href="#i-elevated"/></svg></div>
     <ul class="items">
-      <li><span class="name">Mocha</span><span class="price">230</span><span class="tags"><span>Hot</span><span>Iced</span></span></li>
       <li><span class="name">White Mocha</span><span class="price">230</span><span class="tags"><span>Hot</span><span>Iced</span></span></li>
       <li><span class="name">Spanish Latte</span><span class="price">215</span><span class="tags"><span>Hot</span><span>Iced</span></span></li>
       <li><span class="name">Salted Caramel Latte</span><span class="price tbc">—</span><span class="tags"><span>Hot</span><span>Iced</span></span></li>
