@@ -182,6 +182,14 @@ footer a{color:var(--magenta);font-weight:700;text-decoration:none}
 .ph.bp{background-size:cover!important;filter:none!important}
 .gem .pic .ph.real.bp,.pic .ph.bp{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:18px}
 .tile .ph.bp{width:76px!important;height:76px!important;border-radius:20px}
+
+#classics .items li{grid-template-columns:auto 1fr auto;align-items:center;column-gap:12px}
+#classics .items .nm{grid-column:1;grid-row:1}
+#classics .items .tags{grid-column:2;grid-row:1;padding:0;gap:5px}
+#classics .items .tag{font-size:10px;padding:4px 7px 3px}
+#classics .items .pr{grid-column:3;grid-row:1}
+#beyond .group{font-family:var(--f-display);font-weight:700;font-size:21px;letter-spacing:0;text-transform:none;color:var(--ink);margin:30px 0 0}
+#beyond .group.first{margin-top:20px}
 </style>
 </head>
 <body>
@@ -383,7 +391,7 @@ footer a{color:var(--magenta);font-weight:700;text-decoration:none}
       <li><span class="nm">Cortado</span><span class="pr">150</span></li>
       <li><span class="nm">Macchiato</span><span class="pr">130</span></li>
       <li><span class="nm">Cappuccino</span><span class="pr">175</span></li>
-      <li><span class="nm">Latte</span><span class="pr">175</span><span class="tags"><span class="tag">Hot</span><span class="tag">Iced · 185 LE</span></span></li>
+      <li><span class="nm">Latte</span><span class="pr">175</span><span class="tags"><span class="tag">Hot</span><span class="tag">Iced · 185 LE</span><span class="tag">Blended</span></span></li>
       <li><span class="nm">Flat White</span><span class="pr">160</span></li>
       <li><span class="nm">Freddo Cappuccino</span><span class="pr">185</span><span class="tags"><span class="tag">Iced</span></span></li>
       <li><span class="nm">V60</span><span class="pr">300</span><span class="tags"><span class="tag">Hot</span><span class="tag">Iced</span></span></li>
@@ -418,10 +426,10 @@ footer a{color:var(--magenta);font-weight:700;text-decoration:none}
     </ul>
     <div class="group">From the Fridge</div>
     <ul class="items">
-      <li><span class="nm">Puvana Water</span><span class="pr">70</span><span class="tags"><span class="tag">Still</span><span class="tag">Sparkling · 120 LE</span></span></li>
+      <li><span class="nm">Water</span><span class="pr">70</span><span class="tags"><span class="tag">Still</span><span class="tag">Sparkling · 120 LE</span></span></li>
       <li><span class="nm">Ginger Ale</span><span class="pr">115</span></li>
       <li><span class="nm">Waterkind Electrolytes</span><span class="pr na">—</span></li>
-      <li><span class="nm">Good Inside Prebiotic Water</span><span class="pr">75</span><span class="tags"><span class="tag">Apple Kiwi Pear</span><span class="tag">Strawberry Watermelon</span><span class="tag">Mixed Berries</span></span></li>
+      <li><span class="nm">Prebiotic Water</span><span class="pr">75</span><span class="tags"><span class="tag">Apple Kiwi Pear</span><span class="tag">Strawberry Watermelon</span><span class="tag">Mixed Berries</span></span></li>
       <li><span class="nm">Kombucha Original</span><span class="pr">230</span></li>
       <li><span class="nm">Kombucha Mango Passionfruit</span><span class="pr">255</span></li>
     </ul>
@@ -431,7 +439,7 @@ footer a{color:var(--magenta);font-weight:700;text-decoration:none}
     <h2 id="bakery-h">Bakery &amp; Dessert</h2>
     <div class="group first">From the oven</div>
     <ul class="items">
-      <li><span class="nm">Butter Croissant</span><span class="pr">210</span></li>
+      <li><span class="nm">Croissant</span><span class="pr">210</span></li>
       <li><span class="nm">Cheese Croissant</span><span class="pr">230</span></li>
       <li><span class="nm">Pain au Chocolat</span><span class="pr">230</span></li>
       <li><span class="nm">Turkey &amp; Cheese Sourdough Sandwich</span><span class="pr">255</span></li>
@@ -439,7 +447,7 @@ footer a{color:var(--magenta);font-weight:700;text-decoration:none}
     <div class="group">Dessert</div>
     <ul class="items">
       <li><span class="nm">Coffee Finger</span><span class="pr">195</span></li>
-      <li><span class="nm">Matcha Finger</span><span class="pr">195</span></li>
+      <li><span class="nm">Matcha &amp; Pistachio Finger</span><span class="pr">195</span></li>
       <li><span class="nm">Golden Nugget Choux</span><span class="pr">265</span><span class="tags"><span class="tag gold">Dine-in only</span></span></li>
       <li><span class="nm">Macaron</span><span class="pr">200</span><span class="tags"><span class="tag">Raspberry</span><span class="tag">Pistachio</span></span></li>
       <li><span class="nm">Snickers Bites</span><span class="pr">220</span></li>
