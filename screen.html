@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Good Kind Coffee</title>
+<meta name="robots" content="noindex">
+<style id="fonts"></style>
+<style>
+:root{
+  --bg:#E9E2D6;--card:#FBF8F2;--ink:#2E2820;--text:#3A3229;--muted:#7A6D5C;--green:#1B4329;--line:#D8CEBF;
+  --pink:#E3A0BB;--orange:#E0934B;--teal:#63A29F;--magenta:#B85899;--sage:#A8CF9B;--yellow:#E1C954;--leaf:#74A551;--coral:#E2723E;
+  --f-display:"Balgin Display","Work Sans",sans-serif;
+  --f-sans:"Work Sans","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);cursor:none}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:center center;background:var(--bg);color:var(--text);font-family:var(--f-sans);overflow:hidden}
+header{position:absolute;top:0;left:0;right:0;height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.logo{width:150px;height:140px;background:var(--green);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.brand{font-size:20px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.page{position:absolute;top:250px;left:0;right:0;bottom:90px;padding:10px 70px 0;opacity:0;transition:opacity 1.2s ease}
+.page.on{opacity:1}
+.fit{transform-origin:top center}
+section{margin-bottom:46px}
+h2{font-family:var(--f-display);font-weight:700;font-size:62px;line-height:1;color:var(--ink);margin-bottom:22px;display:flex;align-items:center;gap:18px}
+h2::before{content:"";width:46px;height:9px;border-radius:9px;background:var(--c,var(--green));flex:none}
+.eyebrow{font-size:19px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--magenta);margin:0 0 10px 64px}
+.note{font-size:22px;color:var(--muted);margin:-10px 0 14px 64px;font-style:italic}
+.group{font-family:var(--f-display);font-weight:700;font-size:32px;color:var(--ink);margin:22px 0 6px}
+.row{display:flex;align-items:center;gap:16px;padding:13px 0;border-bottom:1.5px solid var(--line)}
+.row:last-child{border-bottom:none}
+.nm{font-size:34px;font-weight:500;color:var(--ink);white-space:nowrap}
+.mt{color:#2F7D32}
+.left{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;flex:0 1 auto;min-width:0}
+.tags{display:flex;gap:10px;flex-wrap:wrap}
+.tag{font-size:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--tc,var(--c,var(--green))) 16%,white);color:color-mix(in srgb,var(--tc,var(--c,var(--green))) 75%,black);white-space:nowrap}
+.dots{flex:1 1 20px;border-bottom:2px dotted var(--line);min-width:20px;align-self:flex-end;margin-bottom:14px}
+.pr{font-size:34px;font-weight:600;color:var(--ink);white-space:nowrap}
+.pr small{font-size:20px;font-weight:600;letter-spacing:.08em;margin-left:6px;color:var(--muted)}
+.gems{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gem{background:var(--card);border-radius:26px;padding:24px 28px 22px;border-top:10px solid var(--gc,var(--orange));box-shadow:0 6px 18px rgba(60,40,20,.07)}
+.gem .top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.gem .nm{white-space:normal;font-size:32px;line-height:1.15;font-weight:600}
+.gem .pr{font-size:32px}
+.gem .sub{font-size:22px;line-height:1.35;color:var(--text);margin-top:10px}
+.gem .meta{font-size:19px;color:var(--muted);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:14px}
+.chip{font-size:25px;font-weight:500;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:12px 26px}
+footer{position:absolute;bottom:0;left:0;right:0;height:90px;display:flex;align-items:center;justify-content:center;gap:16px}
+footer i{width:14px;height:14px;border-radius:14px;background:var(--line);transition:all .6s}
+footer i.on{width:48px;background:var(--magenta)}
+#gems{--c:var(--magenta)}#classics{--c:var(--orange)}#elevated{--c:var(--pink)}#beyond{--c:var(--leaf)}#bakery{--c:var(--yellow)}#extras{--c:var(--teal)}#shop{--c:var(--coral)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <header><div class="logo"></div><div class="brand">The Good Kind Coffee</div></header>
+  <div class="page" id="p0"><div class="fit"></div></div>
+  <div class="page" id="p1"><div class="fit"></div></div>
+  <div class="page" id="p2"><div class="fit"></div></div>
+  <footer><i></i><i></i><i></i></footer>
+</div>
+<script>
+(function(){
+  var SRC='menu.html', ROTATE=15000, REFRESH=10*60*1000;
+  var stage=document.getElementById('stage');
+  function scale(){var s=Math.min(innerWidth/1080,innerHeight/1920);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+  addEventListener('resize',scale);scale();
+
+  function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+  function nameHTML(el){ // keep only the green "Matcha" highlight
+    var out='';el.childNodes.forEach(function(n){
+      if(n.nodeType===3)out+=esc(n.textContent);
+      else if(n.classList&&n.classList.contains('mt'))out+='<span class="mt">'+esc(n.textContent)+'</span>';
+      else out+=esc(n.textContent);});
+    return out;}
+  function price(p){if(!p)return'';var t=p.textContent.trim();return t==='—'?'<span class="pr">—</span>':'<span class="pr">'+esc(t)+'<small>LE</small></span>';}
+  function tagsHTML(li){var tg=li.querySelectorAll('.tag');if(!tg.length)return'';
+    return '<span class="tags">'+[].map.call(tg,function(t){var c=t.style.getPropertyValue('--c');return '<span class="tag"'+(c?' style="--tc:'+c+'"':'')+'>'+esc(t.textContent)+'</span>';}).join('')+'</span>';}
+  function rows(ul){return [].map.call(ul.querySelectorAll('li'),function(li){
+    return '<div class="row"><span class="left"><span class="nm">'+nameHTML(li.querySelector('.nm'))+'</span>'+tagsHTML(li)+'</span><span class="dots"></span>'+price(li.querySelector('.pr'))+'</div>';}).join('');}
+  function list(sec){ // h2, notes, groups and item lists, in page order
+    var h='';[].forEach.call(sec.querySelectorAll('.note,.group,ul.items'),function(el){
+      if(el.matches('.note'))h+='<div class="note">'+esc(el.textContent)+'</div>';
+      else if(el.matches('.group'))h+='<div class="group">'+nameHTML(el)+'</div>';
+      else h+=rows(el);});
+    return h;}
+  function groupsOf(sec){ // split a section into [group heading, list] parts
+    var parts=[],cur=null;
+    [].forEach.call(sec.querySelectorAll('.group,ul.items'),function(el){
+      if(el.matches('.group')){cur={g:el,ul:null};parts.push(cur);}else if(cur)cur.ul=el;});
+    return parts;}
+  function partial(doc,id,from,to,title){ // some of a section's groups; title replaces the first group heading
+    var s=doc.getElementById(id);if(!s)return'';
+    var ps=groupsOf(s).slice(from,to);if(!ps.length)return'';
+    var h='';ps.forEach(function(p,k){
+      if(!(title&&k===0))h+='<div class="group">'+nameHTML(p.g)+'</div>';
+      if(p.ul)h+=rows(p.ul);});
+    return '<section id="'+id+'"><h2>'+esc(title||s.querySelector('h2').textContent.trim())+'</h2>'+h+'</section>';}
+  function section(doc,id,title){var s=doc.getElementById(id);if(!s)return'';
+    var t=title||s.querySelector('h2').textContent.trim();
+    var body='';
+    if(id==='gems'){
+      var eb=s.querySelector('.eyebrow');
+      body=(eb?'':'')+'<div class="gems">'+[].map.call(s.querySelectorAll('.gem'),function(g){
+        var gc=g.style.getPropertyValue('--gc');var sub=g.querySelector('.sub'),meta=g.querySelector('.meta');
+        return '<div class="gem"'+(gc?' style="--gc:'+gc+'"':'')+'><div class="top"><span class="nm">'+nameHTML(g.querySelector('.nm'))+'</span>'+price(g.querySelector('.pr'))+'</div>'+
+          (sub?'<div class="sub">'+nameHTML(sub)+'</div>':'')+(meta?'<div class="meta">'+esc(meta.textContent)+'</div>':'')+'</div>';}).join('')+'</div>';
+      return '<section id="gems">'+(eb?'<div class="eyebrow">'+esc(eb.textContent)+'</div>':'')+'<h2>'+esc(t)+'</h2>'+body+'</section>';
+    }
+    if(id==='extras'){
+      body='<div class="chips">'+[].map.call(s.querySelectorAll('.chip'),function(c){return '<span class="chip">'+esc(c.textContent)+'</span>';}).join('')+'</div>';
+    } else body=list(s);
+    return '<section id="'+id+'"><h2>'+esc(t)+'</h2>'+body+'</section>';}
+
+  function fit(page){ // shrink a page's content if it is taller than the space
+    var f=page.querySelector('.fit');f.style.transform='';
+    var avail=page.clientHeight-10, h=f.scrollHeight;
+    if(h>avail)f.style.transform='scale('+(avail/h)+')';}
+
+  var built=false;
+  function load(){
+    fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(html){
+      var doc=new DOMParser().parseFromString(html,'text/html');
+      if(!built){ // reuse the menu's own brand fonts and logo
+        var css=[].map.call(doc.querySelectorAll('style'),function(s){return s.textContent;}).join('\n');
+        var ff=(css.match(/@font-face\s*\{[^}]*\}/g)||[]).join('\n');
+        var lg=css.match(/--logo:\s*(url\("[^"]+"\))/);
+        document.getElementById('fonts').textContent=ff+(lg?'\n:root{--logo:'+lg[1]+'}':'');
+      }
+      document.querySelector('#p0 .fit').innerHTML=section(doc,'gems')+section(doc,'elevated');
+      document.querySelector('#p1 .fit').innerHTML=section(doc,'classics')+partial(doc,'beyond',0,2);
+      var fridge=groupsOf(doc.getElementById('beyond')||document.createElement('div'))[2];
+      document.querySelector('#p2 .fit').innerHTML=(fridge?partial(doc,'beyond',2,99,fridge.g.textContent.trim()):'')+section(doc,'bakery')+section(doc,'extras');
+      built=true;
+      (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){fitAll();});
+    }).catch(function(){ if(!built)setTimeout(load,15000); });
+  }
+  load();setInterval(load,REFRESH);
+  function fitAll(){['p0','p1','p2'].forEach(function(id){fit(document.getElementById(id));});}
+  addEventListener('resize',fitAll);
+
+  var pages=[document.getElementById('p0'),document.getElementById('p1'),document.getElementById('p2')],dots=document.querySelectorAll('footer i'),cur=0;
+  function show(i){pages.forEach(function(p,k){p.classList.toggle('on',k===i);});[].forEach.call(dots,function(d,k){d.classList.toggle('on',k===i);});}
+  show(0);
+  var params=new URLSearchParams(location.search);
+  if(params.has('page'))show(+params.get('page')||0);
+  else setInterval(function(){cur=(cur+1)%pages.length;show(cur);},ROTATE);
+})();
+</script>
+</body>
+</html>
